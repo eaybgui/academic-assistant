@@ -18,6 +18,14 @@
   --color-toggle-on: var(--color-neutral-900);
   --color-toggle-off: var(--color-neutral-300);
   --color-toggle-knob: var(--color-white);
+
+  /* Calendar dots: their own hex values, so they do not depend on the remapped palette. */
+  --color-dot-overdue: #dc2626;
+  --color-dot-pending: #2563eb;
+  --color-dot-completed: #16a34a;
+  --color-dot-past: #a3a3a3;
+  --color-dot-personal: #7c3aed;
+  --color-dot-personal-done: #c4b5fd;
 }
 
 :root {
@@ -46,6 +54,14 @@
   --color-toggle-on: #5f6b7d;
   --color-toggle-off: #4a4f58;
   --color-toggle-knob: #e2e4e8;
+
+  /* Calendar dots: distinct hues, personal-done and past deliberately muted. */
+  --color-dot-overdue: #e07a7a;
+  --color-dot-pending: #6f9fe8;
+  --color-dot-completed: #6cbf84;
+  --color-dot-past: #7f8692;
+  --color-dot-personal: #a98be6;
+  --color-dot-personal-done: #6a5c92;
 
   --color-white: #25282d;
   --color-neutral-50: #1c1e22;

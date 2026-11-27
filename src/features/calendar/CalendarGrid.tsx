@@ -5,12 +5,12 @@ import { dotTone, MAX_DOTS, type CalendarDay, type DotTone } from './monthGrid';
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
 
 const DOT_CLASS: Record<DotTone, string> = {
-  overdue: 'bg-red-600',
-  pending: 'bg-blue-600',
-  completed: 'bg-green-600',
-  past: 'bg-neutral-400',
-  personal: 'bg-violet-600',
-  personal_done: 'bg-violet-300',
+  overdue: 'bg-dot-overdue',
+  pending: 'bg-dot-pending',
+  completed: 'bg-dot-completed',
+  past: 'bg-dot-past',
+  personal: 'bg-dot-personal',
+  personal_done: 'bg-dot-personal-done',
 };
 
 const LEGEND: readonly { tone: DotTone; label: string }[] = [
