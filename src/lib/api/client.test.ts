@@ -27,6 +27,11 @@ describe('api client', () => {
     expect(mockedInvoke).toHaveBeenCalledWith('check_now', {});
   });
 
+  it('androidSetSystemBars → android_set_system_bars { dark }', async () => {
+    await api.androidSetSystemBars(true);
+    expect(mockedInvoke).toHaveBeenCalledWith('android_set_system_bars', { dark: true });
+  });
+
   it('androidLeaveApp → android_leave_app {}', async () => {
     await api.androidLeaveApp();
     expect(mockedInvoke).toHaveBeenCalledWith('android_leave_app', {});

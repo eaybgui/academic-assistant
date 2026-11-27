@@ -6,12 +6,13 @@ import Layout from './Layout';
 import type { DashboardDto, LmsUniversityDto } from '../lib/api/types';
 
 const { getDashboard, getUniversities } = vi.hoisted(() => ({ getDashboard: vi.fn(), getUniversities: vi.fn() }));
+const androidSetSystemBars = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 
 const features = vi.hoisted(() => ({ EMAIL_FEATURES_ENABLED: true }));
 const platform = vi.hoisted(() => ({ IS_ANDROID: false }));
 
 vi.mock('../lib/api/client', () => ({
-  api: { getDashboard, getUniversities },
+  api: { getDashboard, getUniversities, androidSetSystemBars },
 }));
 vi.mock('../config/features', () => features);
 vi.mock('../config/platform', () => platform);
@@ -64,12 +65,36 @@ describe('Layout', () => {
       expect(screen.getByRole('navigation')).not.toHaveClass('hidden');
       expect(screen.getByText('Page content').closest('main')).not.toHaveClass('pb-24');
     });
+
+    it('shows the theme control at the bottom of the sidebar', () => {
+      renderLayout();
+
+      const control = within(screen.getByRole('navigation')).getByRole('radiogroup', { name: 'Theme' });
+      expect(within(control).getAllByRole('radio')).toHaveLength(3);
+    });
+
+    it('collapses the theme control to a single button with the sidebar', () => {
+      renderLayout();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
+
+      expect(screen.queryByRole('radiogroup', { name: 'Theme' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Theme: System' })).toBeInTheDocument();
+    });
   });
 
   describe('on Android', () => {
     beforeEach(() => {
       platform.IS_ANDROID = true;
       features.EMAIL_FEATURES_ENABLED = false;
+    });
+
+    it('keeps the theme control out of the bottom bar', () => {
+      renderLayout();
+
+      const bar = screen.getByRole('navigation', { name: 'Sections' });
+      expect(within(bar).queryByRole('radiogroup')).not.toBeInTheDocument();
+      expect(within(bar).queryByRole('button', { name: /^Theme/ })).not.toBeInTheDocument();
     });
 
     it('shows the Dashboard, Calendar, Marks and Universities tabs in a bottom bar', () => {

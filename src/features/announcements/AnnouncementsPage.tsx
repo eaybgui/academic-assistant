@@ -95,7 +95,7 @@ export default function AnnouncementsPage() {
         >
           Filters and sort
           {activeFilterCount > 0 ? (
-            <span className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-neutral-900 text-xs font-medium text-white">
+            <span className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-fill text-xs font-medium text-on-fill">
               {activeFilterCount}
             </span>
           ) : null}
