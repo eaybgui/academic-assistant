@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { IS_ANDROID } from '../../config/platform';
+import { api } from '../../lib/api/client';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
@@ -75,7 +76,7 @@ export interface UseTheme {
 /**
  * The theme preference (`system`, `light` or `dark`, kept in `localStorage`), the theme it resolves
  * to, and the side effects that follow: the `data-theme` attribute, live reaction to the system
- * setting while on `system`, and (desktop only) the native window title bar.
+ * setting while on `system`, and the native chrome: the window title bar on desktop, the system bars on Android.
  */
 export function useTheme(): UseTheme {
   const [preference, setPreferenceState] = useState(readThemePreference);
@@ -96,6 +97,10 @@ export function useTheme(): UseTheme {
   useEffect(() => {
     if (!IS_ANDROID) syncWindowTheme(preference);
   }, [preference]);
+
+  useEffect(() => {
+    if (IS_ANDROID) api.androidSetSystemBars(resolved === 'dark').catch(() => {});
+  }, [resolved]);
 
   const setPreference = useCallback((next: ThemePreference) => {
     setPreferenceState(next);
