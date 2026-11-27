@@ -55,7 +55,7 @@ function SidebarNavItem({ item, collapsed, unseenCount, disabled = false }: Side
       </span>
       <span className={collapsed ? 'sr-only' : 'flex-1'}>{label}</span>
       {showBadge && !collapsed ? (
-        <span className="rounded-full bg-red-600 px-1.5 text-xs font-medium text-white">{unseenCount}</span>
+        <span className="rounded-full bg-danger-fill px-1.5 text-xs font-medium text-on-danger-fill">{unseenCount}</span>
       ) : null}
       {showBadge && collapsed ? <span className="sr-only">{unseenCount} unseen</span> : null}
     </>
@@ -80,7 +80,7 @@ function SidebarNavItem({ item, collapsed, unseenCount, disabled = false }: Side
       title={collapsed ? label : undefined}
       className={({ isActive }) =>
         `flex items-center gap-3 rounded px-2 py-1.5 text-sm ${
-          isActive ? 'bg-neutral-900 text-white' : 'text-neutral-700 hover:bg-neutral-100'
+          isActive ? 'bg-fill text-on-fill' : 'text-neutral-700 hover:bg-neutral-100'
         }`
       }
     >

@@ -47,7 +47,7 @@ export default function ConfirmDialog({
             type="button"
             disabled={pending}
             onClick={onConfirm}
-            className="rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+            className="rounded bg-danger-fill px-3 py-1.5 text-sm font-medium text-on-danger-fill hover:bg-danger-fill-hover disabled:opacity-50"
           >
             {pending ? 'Deleting…' : 'Delete'}
           </button>

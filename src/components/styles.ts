@@ -2,7 +2,7 @@
 
 // Primary (dark, filled) buttons.
 export const PRIMARY_BUTTON_BASE =
-  'rounded bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-neutral-800';
+  'rounded bg-fill px-3 py-1.5 text-sm font-medium text-on-fill hover:bg-fill-hover';
 export const PRIMARY_BUTTON = `${PRIMARY_BUTTON_BASE} disabled:opacity-50`;
 
 // Secondary (outlined) buttons.

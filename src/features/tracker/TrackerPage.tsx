@@ -44,7 +44,7 @@ function latestSyncAt(universities: LmsUniversityDto[]): string | null {
 }
 
 function segmentClass(active: boolean): string {
-  return `px-3 py-1 text-sm ${active ? 'bg-neutral-900 text-white' : 'bg-white text-neutral-700 hover:bg-neutral-50'}`;
+  return `px-3 py-1 text-sm ${active ? 'bg-fill text-on-fill' : 'bg-white text-neutral-700 hover:bg-neutral-50'}`;
 }
 
 /** Main screen: deliverables and course events from every connected university, grouped by time or status. */
@@ -175,7 +175,7 @@ export default function TrackerPage() {
               onClick={() => setTab(value)}
               className={`rounded px-3 py-1 text-sm ${
                 tab === value
-                  ? 'bg-neutral-900 text-white'
+                  ? 'bg-fill text-on-fill'
                   : 'text-neutral-700 hover:bg-neutral-100'
               }`}
             >

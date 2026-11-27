@@ -18,7 +18,7 @@ export default function Toggle({ checked, onChange, label, disabled }: TogglePro
     >
       <span
         className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-          checked ? 'bg-neutral-900' : 'bg-neutral-300'
+          checked ? 'bg-fill' : 'bg-neutral-300'
         }`}
       >
         <span

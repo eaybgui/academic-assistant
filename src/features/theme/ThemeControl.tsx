@@ -84,7 +84,7 @@ export default function ThemeControl({ preference, onChange, collapsed }: ThemeC
             aria-checked={checked}
             onClick={() => onChange(value)}
             className={`flex-1 rounded px-1.5 py-1 ${
-              checked ? 'bg-neutral-900 text-white' : 'text-neutral-700 hover:bg-neutral-100'
+              checked ? 'bg-fill text-on-fill' : 'text-neutral-700 hover:bg-neutral-100'
             }`}
           >
             {label}

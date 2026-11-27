@@ -3,6 +3,16 @@
 /* Colour of the dialog veil. It is not part of the remapped palette, so it stays a dark veil in dark mode. */
 @theme {
   --color-backdrop: #171717;
+
+  /* Filled controls (primary buttons, selected tabs and segments, toggles): today's neutral-900 and white. */
+  --color-fill: var(--color-neutral-900);
+  --color-fill-hover: var(--color-neutral-800);
+  --color-on-fill: var(--color-white);
+
+  /* Filled danger controls: today's red-600 and white. */
+  --color-danger-fill: var(--color-red-600);
+  --color-danger-fill-hover: var(--color-red-700);
+  --color-on-danger-fill: var(--color-white);
 }
 
 :root {
@@ -19,17 +29,25 @@
   color-scheme: dark;
   --color-backdrop: #0e0f11;
 
+  /* Raised mid-grey fills with light text, instead of the inverted bright pills. */
+  --color-fill: #3b4048;
+  --color-fill-hover: #444a53;
+  --color-on-fill: #e2e4e8;
+  --color-danger-fill: #7a3b3f;
+  --color-danger-fill-hover: #8a4448;
+  --color-on-danger-fill: #f0dada;
+
   --color-white: #25282d;
   --color-neutral-50: #1c1e22;
   --color-neutral-100: #2c3036;
   --color-neutral-200: #373b42;
   --color-neutral-300: #4a4f58;
-  --color-neutral-400: #8a919d;
-  --color-neutral-500: #959ca8;
-  --color-neutral-600: #a7aeb9;
-  --color-neutral-700: #bcc2cc;
-  --color-neutral-800: #cfd3da;
-  --color-neutral-900: #e2e4e8;
+  --color-neutral-400: #7f8692;
+  --color-neutral-500: #9199a5;
+  --color-neutral-600: #a0a7b2;
+  --color-neutral-700: #b4bac4;
+  --color-neutral-800: #c7ccd3;
+  --color-neutral-900: #d7dade;
 
   --color-red-50: #3a2628;
   --color-red-100: #45292c;
