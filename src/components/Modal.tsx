@@ -85,7 +85,7 @@ export default function Modal({ open, title, onClose, children, footer }: ModalP
       onKeyDown={handleKeyDown}
       onMouseDown={handleBackdropMouseDown}
       onMouseUp={handleBackdropMouseUp}
-      className="m-auto max-h-[calc(100vh-2rem)] w-full max-w-lg rounded-lg border border-neutral-200 bg-white p-0 shadow-xl backdrop:bg-neutral-900/40 open:flex open:flex-col"
+      className="m-auto max-h-[calc(100vh-2rem)] w-full max-w-lg rounded-lg border border-neutral-200 bg-white p-0 shadow-xl backdrop:bg-backdrop/40 open:flex open:flex-col"
     >
       {open ? (
         <div className="flex min-h-0 flex-1 flex-col" onClick={(e) => e.stopPropagation()}>
