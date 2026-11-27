@@ -4,6 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { EMAIL_FEATURES_ENABLED } from '../config/features';
 import { IS_ANDROID } from '../config/platform';
 import { useAndroidBack } from '../features/shell/useAndroidBack';
+import ThemeControl from '../features/theme/ThemeControl';
+import { useTheme } from '../features/theme/useTheme';
 import { api } from '../lib/api/client';
 import { queryKeys } from '../lib/api/queryKeys';
 import BottomTabBar from './BottomTabBar';
@@ -53,7 +55,7 @@ function SidebarNavItem({ item, collapsed, unseenCount, disabled = false }: Side
       </span>
       <span className={collapsed ? 'sr-only' : 'flex-1'}>{label}</span>
       {showBadge && !collapsed ? (
-        <span className="rounded-full bg-red-600 px-1.5 text-xs font-medium text-white">{unseenCount}</span>
+        <span className="rounded-full bg-danger-fill px-1.5 text-xs font-medium text-on-danger-fill">{unseenCount}</span>
       ) : null}
       {showBadge && collapsed ? <span className="sr-only">{unseenCount} unseen</span> : null}
     </>
@@ -78,7 +80,7 @@ function SidebarNavItem({ item, collapsed, unseenCount, disabled = false }: Side
       title={collapsed ? label : undefined}
       className={({ isActive }) =>
         `flex items-center gap-3 rounded px-2 py-1.5 text-sm ${
-          isActive ? 'bg-neutral-900 text-white' : 'text-neutral-700 hover:bg-neutral-100'
+          isActive ? 'bg-fill text-on-fill' : 'text-neutral-700 hover:bg-neutral-100'
         }`
       }
     >
@@ -101,6 +103,7 @@ export interface LayoutProps {
  */
 export default function Layout({ children }: LayoutProps) {
   useAndroidBack();
+  const { preference, setPreference } = useTheme();
   const [collapsed, setCollapsed] = useState(readCollapsedPreference);
   const { data } = useQuery({
     queryKey: queryKeys.dashboard('upcoming'),
@@ -133,30 +136,35 @@ export default function Layout({ children }: LayoutProps) {
           collapsed ? 'w-16' : 'w-56'
         }${IS_ANDROID ? ' hidden md:block' : ''}`}
       >
-        <div className={`mb-4 flex items-center ${collapsed ? 'justify-center' : 'justify-between gap-2'}`}>
-          {collapsed ? null : <p className="px-2 text-sm font-semibold text-neutral-900">Academic Assistant</p>}
-          <button
-            type="button"
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-expanded={!collapsed}
-            onClick={toggleCollapsed}
-            className="rounded p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-          >
-            {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
-          </button>
+        <div className="flex h-full flex-col">
+          <div className={`mb-4 flex items-center ${collapsed ? 'justify-center' : 'justify-between gap-2'}`}>
+            {collapsed ? null : <p className="px-2 text-sm font-semibold text-neutral-900">Academic Assistant</p>}
+            <button
+              type="button"
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!collapsed}
+              onClick={toggleCollapsed}
+              className="rounded p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
+            </button>
+          </div>
+          <ul className="space-y-1">
+            {visibleNavItems().map((item) => (
+              <li key={item.to}>
+                <SidebarNavItem
+                  item={item}
+                  collapsed={collapsed}
+                  unseenCount={unseenCount}
+                  disabled={item.to === ANNOUNCEMENTS_PATH && announcementsDisabled}
+                />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-4">
+            <ThemeControl preference={preference} onChange={setPreference} collapsed={collapsed} />
+          </div>
         </div>
-        <ul className="space-y-1">
-          {visibleNavItems().map((item) => (
-            <li key={item.to}>
-              <SidebarNavItem
-                item={item}
-                collapsed={collapsed}
-                unseenCount={unseenCount}
-                disabled={item.to === ANNOUNCEMENTS_PATH && announcementsDisabled}
-              />
-            </li>
-          ))}
-        </ul>
       </nav>
       <main className={`min-w-0 flex-1 ${IS_ANDROID ? 'px-4 pb-24 pt-6 md:px-8 md:pb-6' : 'px-8 py-6'}`}>{children}</main>
       {IS_ANDROID ? <BottomTabBar /> : null}

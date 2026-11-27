@@ -43,7 +43,7 @@ export default function CourseSelectionList({ courses, selected, onChange }: Cou
                 <span className="text-neutral-500">{course.shortName}</span>
               ) : null}
               {course.isNew ? (
-                <span className="rounded bg-neutral-900 px-1.5 py-0.5 text-xs font-medium text-white">New</span>
+                <span className="rounded bg-fill px-1.5 py-0.5 text-xs font-medium text-on-fill">New</span>
               ) : null}
               {!course.available ? <span className="text-neutral-500">Not visible on the platform</span> : null}
             </label>

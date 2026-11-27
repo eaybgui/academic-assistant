@@ -221,6 +221,15 @@ One row per account: provider, email, default university, folders and last sync 
 
 Press Save to apply the whole form.
 
+### Appearance
+
+The app has a soft dark mode: dark greys and dimmed text rather than black and white. By default it
+follows the system setting (Windows light or dark, Android dark theme) and changes as soon as the
+system does. The **Theme** control at the bottom of the sidebar (**System**, **Light**, **Dark**)
+overrides it; when the sidebar is collapsed it is one button that cycles through the three. The
+choice is remembered on that device. On a phone, which has no sidebar, the app follows the system
+setting. On the desktop, the window title bar follows the choice too.
+
 ## How a sync works
 
 1. Press **Sync** (or save your courses, which starts one). The app only syncs universities that

@@ -202,7 +202,7 @@ export default function SettingsPage() {
           type="button"
           disabled={saveMutation.isPending}
           onClick={() => saveMutation.mutate(form)}
-          className="rounded bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
+          className="rounded bg-fill px-4 py-2 text-sm font-medium text-on-fill hover:bg-fill-hover disabled:opacity-50"
         >
           {saveMutation.isPending ? 'Saving…' : 'Save'}
         </button>

@@ -161,7 +161,7 @@ export default function AccountFormModal({ open, account, universities, onClose 
             disabled={!isCreate}
             onClick={() => handleProviderChange('imap')}
             className={`flex-1 rounded px-3 py-1.5 ${
-              state.providerType === 'imap' ? 'bg-neutral-900 text-white' : 'text-neutral-700'
+              state.providerType === 'imap' ? 'bg-fill text-on-fill' : 'text-neutral-700'
             } disabled:cursor-not-allowed`}
           >
             IMAP
@@ -171,7 +171,7 @@ export default function AccountFormModal({ open, account, universities, onClose 
             disabled={!isCreate}
             onClick={() => handleProviderChange('microsoft_graph')}
             className={`flex-1 rounded px-3 py-1.5 ${
-              state.providerType === 'microsoft_graph' ? 'bg-neutral-900 text-white' : 'text-neutral-700'
+              state.providerType === 'microsoft_graph' ? 'bg-fill text-on-fill' : 'text-neutral-700'
             } disabled:cursor-not-allowed`}
           >
             Microsoft 365
