@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.security.keystore.KeyGenParameterSpec
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.security.keystore.KeyProperties
 import android.webkit.CookieManager
 import app.tauri.annotation.Command
@@ -13,6 +15,7 @@ import app.tauri.annotation.TauriPlugin
 import app.tauri.plugin.Invoke
 import app.tauri.plugin.JSObject
 import app.tauri.plugin.Plugin
+import androidx.core.view.WindowInsetsControllerCompat
 import java.security.KeyStore
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -21,6 +24,11 @@ import javax.crypto.SecretKey
 class SecretArgs {
     lateinit var key: String
     var value: String? = null
+}
+
+@InvokeArg
+class SystemBarsArgs {
+    var dark: Boolean = false
 }
 
 @InvokeArg
@@ -84,6 +92,24 @@ class AcademicPlugin(private val hostActivity: Activity) : Plugin(hostActivity) 
     fun moveTaskToBack(invoke: Invoke) {
         hostActivity.runOnUiThread {
             hostActivity.moveTaskToBack(true)
+            invoke.resolve()
+        }
+    }
+
+    /**
+     * Matches the window to the app theme: the page colour behind the bars, and bar icons that
+     * contrast with it, whatever the system theme is.
+     */
+    @Command
+    fun setSystemBarsDark(invoke: Invoke) {
+        val dark = invoke.parseArgs(SystemBarsArgs::class.java).dark
+        hostActivity.runOnUiThread {
+            val window = hostActivity.window
+            window.setBackgroundDrawable(ColorDrawable(Color.parseColor(if (dark) PAGE_DARK else PAGE_LIGHT)))
+            WindowInsetsControllerCompat(window, window.decorView).apply {
+                isAppearanceLightStatusBars = !dark
+                isAppearanceLightNavigationBars = !dark
+            }
             invoke.resolve()
         }
     }
@@ -168,6 +194,8 @@ class AcademicPlugin(private val hostActivity: Activity) : Plugin(hostActivity) 
         const val ANDROID_KEYSTORE = "AndroidKeyStore"
         const val KEY_ALIAS = "academic_assistant_secrets"
         const val KEY_BITS = 256
+        const val PAGE_DARK = "#1c1e22"
+        const val PAGE_LIGHT = "#fafafa"
         const val PREFS_FILE = "academic_secrets"
     }
 }

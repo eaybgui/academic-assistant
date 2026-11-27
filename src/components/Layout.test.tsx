@@ -6,12 +6,13 @@ import Layout from './Layout';
 import type { DashboardDto, LmsUniversityDto } from '../lib/api/types';
 
 const { getDashboard, getUniversities } = vi.hoisted(() => ({ getDashboard: vi.fn(), getUniversities: vi.fn() }));
+const androidSetSystemBars = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 
 const features = vi.hoisted(() => ({ EMAIL_FEATURES_ENABLED: true }));
 const platform = vi.hoisted(() => ({ IS_ANDROID: false }));
 
 vi.mock('../lib/api/client', () => ({
-  api: { getDashboard, getUniversities },
+  api: { getDashboard, getUniversities, androidSetSystemBars },
 }));
 vi.mock('../config/features', () => features);
 vi.mock('../config/platform', () => platform);

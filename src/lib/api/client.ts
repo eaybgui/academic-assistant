@@ -143,4 +143,6 @@ export const api = {
 
   /** Android only: sends the app to the background. */
   androidLeaveApp: () => invoke<void>('android_leave_app', {}),
+  /** Android only: colours the status and navigation bars (and window) for the dark or light theme. */
+  androidSetSystemBars: (dark: boolean) => invoke<void>('android_set_system_bars', { dark }),
 };

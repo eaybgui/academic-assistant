@@ -11,8 +11,10 @@ import {
 
 const platform = vi.hoisted(() => ({ IS_ANDROID: false }));
 const windowApi = vi.hoisted(() => ({ setTheme: vi.fn() }));
+const apiMock = vi.hoisted(() => ({ androidSetSystemBars: vi.fn() }));
 
 vi.mock('../../config/platform', () => platform);
+vi.mock('../../lib/api/client', () => ({ api: apiMock }));
 vi.mock('@tauri-apps/api/window', () => ({ getCurrentWindow: () => windowApi }));
 
 type ChangeListener = (event: { matches: boolean }) => void;
@@ -34,6 +36,7 @@ beforeEach(() => {
   delete document.documentElement.dataset.theme;
   platform.IS_ANDROID = false;
   windowApi.setTheme.mockReset().mockResolvedValue(undefined);
+  apiMock.androidSetSystemBars.mockReset().mockResolvedValue(undefined);
   mockSystemTheme(false);
 });
 
@@ -153,6 +156,33 @@ describe('useTheme', () => {
 
   it('ignores a failing native window call', () => {
     windowApi.setTheme.mockRejectedValue(new Error('not allowed'));
+    const { result } = renderHook(() => useTheme());
+
+    act(() => result.current.setPreference('dark'));
+
+    expect(result.current.resolved).toBe('dark');
+  });
+
+  it('tells Android the resolved theme, on mount and on every change', () => {
+    platform.IS_ANDROID = true;
+    localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+    const { result } = renderHook(() => useTheme());
+    expect(apiMock.androidSetSystemBars).toHaveBeenLastCalledWith(true);
+
+    act(() => result.current.setPreference('light'));
+    expect(apiMock.androidSetSystemBars).toHaveBeenLastCalledWith(false);
+  });
+
+  it('never calls the Android system bars command off Android', () => {
+    localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+    renderHook(() => useTheme());
+
+    expect(apiMock.androidSetSystemBars).not.toHaveBeenCalled();
+  });
+
+  it('ignores a failing Android system bars call', () => {
+    platform.IS_ANDROID = true;
+    apiMock.androidSetSystemBars.mockRejectedValue(new Error('no plugin'));
     const { result } = renderHook(() => useTheme());
 
     act(() => result.current.setPreference('dark'));

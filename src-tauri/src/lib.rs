@@ -93,7 +93,10 @@ pub fn run() {
         settings::test_ai_provider,
     ));
     #[cfg(target_os = "android")]
-    let builder = builder.invoke_handler(lms_handler!(android::android_leave_app,));
+    let builder = builder.invoke_handler(lms_handler!(
+        android::android_leave_app,
+        android::android_set_system_bars,
+    ));
     builder
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
