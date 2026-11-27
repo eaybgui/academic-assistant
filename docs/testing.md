@@ -228,7 +228,7 @@ steps first); the steps below use the current names.
 2. **Manual choice.** **Light** and **Dark** override the system and survive closing and reopening the app. The collapsed sidebar shows one button that cycles System, Light, Dark.
 3. **Every screen.** Dashboard, Calendar, Marks, Universities, Settings: no light patches, text readable, chips and banners calm rather than bright, date inputs and checkboxes dark.
 4. **Dialogs.** An open dialog sits on a dark veil (not a light one); the details panel and the confirm dialog use the dark surface.
-5. **Buttons.** Primary buttons (light fill, dark text) and the red delete button stay readable.
+5. **Buttons.** Primary buttons (raised grey fill, light text) and the red delete button stay readable.
 6. **Desktop title bar.** The window title bar follows the chosen theme, including when it differs from Windows.
 7. **Android.** The theme control shows in the sidebar on a tablet and not in the phone bottom bar; the phone follows the system setting.
 

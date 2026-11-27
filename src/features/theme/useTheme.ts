@@ -11,8 +11,6 @@ export const THEME_STORAGE_KEY = 'academic-assistant.theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 const PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
 
-const resolvedThemeListeners = new Set<(theme: ResolvedTheme) => void>();
-
 function isThemePreference(value: string | null): value is ThemePreference {
   return PREFERENCES.includes(value as ThemePreference);
 }
@@ -43,18 +41,9 @@ export function systemPrefersDark(): boolean {
   return window.matchMedia(DARK_QUERY).matches;
 }
 
-/** Sets the theme on the document root and tells `onResolvedThemeChange` subscribers. */
+/** Sets the theme on the document root. */
 export function applyTheme(theme: ResolvedTheme): void {
   document.documentElement.dataset.theme = theme;
-  resolvedThemeListeners.forEach((listener) => listener(theme));
-}
-
-/** Subscribes to every applied theme. Returns the unsubscribe function. */
-export function onResolvedThemeChange(callback: (theme: ResolvedTheme) => void): () => void {
-  resolvedThemeListeners.add(callback);
-  return () => {
-    resolvedThemeListeners.delete(callback);
-  };
 }
 
 function syncWindowTheme(preference: ThemePreference) {
@@ -94,6 +83,8 @@ export function useTheme(): UseTheme {
     applyTheme(resolved);
   }, [resolved]);
 
+  // Returning to System on Windows can show the old scheme for one frame: Tauri pins WebView2's scheme
+  // while an explicit theme is active, so `systemDark` is stale until the change event fires.
   useEffect(() => {
     if (!IS_ANDROID) syncWindowTheme(preference);
   }, [preference]);

@@ -9,13 +9,15 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.security.keystore.KeyProperties
 import android.webkit.CookieManager
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import app.tauri.annotation.Command
 import app.tauri.annotation.InvokeArg
 import app.tauri.annotation.TauriPlugin
 import app.tauri.plugin.Invoke
 import app.tauri.plugin.JSObject
 import app.tauri.plugin.Plugin
-import androidx.core.view.WindowInsetsControllerCompat
 import java.security.KeyStore
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -106,10 +108,11 @@ class AcademicPlugin(private val hostActivity: Activity) : Plugin(hostActivity) 
         hostActivity.runOnUiThread {
             val window = hostActivity.window
             window.setBackgroundDrawable(ColorDrawable(Color.parseColor(if (dark) PAGE_DARK else PAGE_LIGHT)))
-            WindowInsetsControllerCompat(window, window.decorView).apply {
-                isAppearanceLightStatusBars = !dark
-                isAppearanceLightNavigationBars = !dark
-            }
+            // enableEdgeToEdge also covers Android < 10, where the bar icon flags alone are not enough.
+            (hostActivity as ComponentActivity).enableEdgeToEdge(
+                if (dark) SystemBarStyle.dark(Color.TRANSPARENT)
+                else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+            )
             invoke.resolve()
         }
     }
