@@ -161,7 +161,7 @@ export default function Layout({ children }: LayoutProps) {
               </li>
             ))}
           </ul>
-          <div className="mt-auto pt-4">
+          <div className="sticky bottom-0 mt-auto bg-white pt-4">
             <ThemeControl preference={preference} onChange={setPreference} collapsed={collapsed} />
           </div>
         </div>

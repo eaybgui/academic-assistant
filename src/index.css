@@ -13,6 +13,11 @@
   --color-danger-fill: var(--color-red-600);
   --color-danger-fill-hover: var(--color-red-700);
   --color-on-danger-fill: var(--color-white);
+
+  /* Toggle switch: today's neutral-900 / neutral-300 tracks and white knob. */
+  --color-toggle-on: var(--color-neutral-900);
+  --color-toggle-off: var(--color-neutral-300);
+  --color-toggle-knob: var(--color-white);
 }
 
 :root {
@@ -36,6 +41,11 @@
   --color-danger-fill: #7a3b3f;
   --color-danger-fill-hover: #8a4448;
   --color-on-danger-fill: #f0dada;
+
+  /* Light knob on mid-grey tracks: at least 3:1 in both states. */
+  --color-toggle-on: #5f6b7d;
+  --color-toggle-off: #4a4f58;
+  --color-toggle-knob: #e2e4e8;
 
   --color-white: #25282d;
   --color-neutral-50: #1c1e22;

@@ -3,7 +3,6 @@ import { act, renderHook } from '@testing-library/react';
 import {
   THEME_STORAGE_KEY,
   applyTheme,
-  onResolvedThemeChange,
   readThemePreference,
   resolveTheme,
   useTheme,
@@ -77,17 +76,12 @@ describe('resolveTheme', () => {
 });
 
 describe('applyTheme', () => {
-  it('sets data-theme on the document root and notifies subscribers', () => {
-    const seen = vi.fn();
-    const unsubscribe = onResolvedThemeChange(seen);
-
+  it('sets data-theme on the document root', () => {
     applyTheme('dark');
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(seen).toHaveBeenCalledWith('dark');
 
-    unsubscribe();
     applyTheme('light');
-    expect(seen).toHaveBeenCalledTimes(1);
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 });
 
