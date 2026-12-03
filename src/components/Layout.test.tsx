@@ -66,20 +66,38 @@ describe('Layout', () => {
       expect(screen.getByText('Page content').closest('main')).not.toHaveClass('pb-24');
     });
 
-    it('shows the theme control at the bottom of the sidebar', () => {
+    it('shows the theme switch in the sidebar header, before the collapse button', () => {
       renderLayout();
 
-      const control = within(screen.getByRole('navigation')).getByRole('radiogroup', { name: 'Theme' });
-      expect(within(control).getAllByRole('radio')).toHaveLength(3);
+      const nav = within(screen.getByRole('navigation'));
+      const themeSwitch = nav.getByRole('switch', { name: 'Dark mode' });
+      const collapse = nav.getByRole('button', { name: 'Collapse sidebar' });
+      expect(themeSwitch.parentElement).toBe(collapse.parentElement);
+      expect(themeSwitch.compareDocumentPosition(collapse) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(nav.queryByRole('radiogroup')).not.toBeInTheDocument();
     });
 
-    it('collapses the theme control to a single button with the sidebar', () => {
+    it('keeps the theme switch just under the expand button when the sidebar is collapsed', () => {
       renderLayout();
 
       fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
 
-      expect(screen.queryByRole('radiogroup', { name: 'Theme' })).not.toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Theme: System' })).toBeInTheDocument();
+      const nav = within(screen.getByRole('navigation'));
+      const themeSwitch = nav.getByRole('switch', { name: 'Dark mode' });
+      const expand = nav.getByRole('button', { name: 'Expand sidebar' });
+      expect(themeSwitch.parentElement).toBe(expand.parentElement);
+      expect(expand.compareDocumentPosition(themeSwitch) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('stores the opposite of the resolved theme when the switch is flipped', () => {
+      renderLayout();
+      const themeSwitch = screen.getByRole('switch', { name: 'Dark mode' });
+      const before = themeSwitch.getAttribute('aria-checked');
+
+      fireEvent.click(themeSwitch);
+
+      expect(localStorage.getItem('academic-assistant.theme')).toBe(before === 'true' ? 'light' : 'dark');
+      expect(themeSwitch).toHaveAttribute('aria-checked', before === 'true' ? 'false' : 'true');
     });
   });
 
@@ -89,12 +107,11 @@ describe('Layout', () => {
       features.EMAIL_FEATURES_ENABLED = false;
     });
 
-    it('keeps the theme control out of the bottom bar', () => {
+    it('keeps the theme switch out of the bottom bar', () => {
       renderLayout();
 
       const bar = screen.getByRole('navigation', { name: 'Sections' });
-      expect(within(bar).queryByRole('radiogroup')).not.toBeInTheDocument();
-      expect(within(bar).queryByRole('button', { name: /^Theme/ })).not.toBeInTheDocument();
+      expect(within(bar).queryByRole('switch')).not.toBeInTheDocument();
     });
 
     it('shows the Dashboard, Calendar, Marks and Universities tabs in a bottom bar', () => {

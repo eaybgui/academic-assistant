@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { EMAIL_FEATURES_ENABLED } from '../config/features';
 import { IS_ANDROID } from '../config/platform';
 import { useAndroidBack } from '../features/shell/useAndroidBack';
-import ThemeControl from '../features/theme/ThemeControl';
+import ThemeSwitch from '../features/theme/ThemeSwitch';
 import { useTheme } from '../features/theme/useTheme';
 import { api } from '../lib/api/client';
 import { queryKeys } from '../lib/api/queryKeys';
@@ -103,7 +103,7 @@ export interface LayoutProps {
  */
 export default function Layout({ children }: LayoutProps) {
   useAndroidBack();
-  const { preference, setPreference } = useTheme();
+  const { resolved, setPreference } = useTheme();
   const [collapsed, setCollapsed] = useState(readCollapsedPreference);
   const { data } = useQuery({
     queryKey: queryKeys.dashboard('upcoming'),
@@ -137,17 +137,21 @@ export default function Layout({ children }: LayoutProps) {
         }${IS_ANDROID ? ' hidden md:block' : ''}`}
       >
         <div className="flex h-full flex-col">
-          <div className={`mb-4 flex items-center ${collapsed ? 'justify-center' : 'justify-between gap-2'}`}>
+          <div className={`mb-4 flex items-center ${collapsed ? 'flex-col gap-2' : 'justify-between gap-2'}`}>
             {collapsed ? null : <p className="px-2 text-sm font-semibold text-neutral-900">Academic Assistant</p>}
-            <button
-              type="button"
-              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              aria-expanded={!collapsed}
-              onClick={toggleCollapsed}
-              className="rounded p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-            >
-              {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
-            </button>
+            <div className={`flex items-center ${collapsed ? 'flex-col gap-2' : 'gap-1.5'}`}>
+              {collapsed ? null : <ThemeSwitch resolved={resolved} onChange={setPreference} />}
+              <button
+                type="button"
+                aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                aria-expanded={!collapsed}
+                onClick={toggleCollapsed}
+                className="rounded p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+              >
+                {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
+              </button>
+              {collapsed ? <ThemeSwitch resolved={resolved} onChange={setPreference} /> : null}
+            </div>
           </div>
           <ul className="space-y-1">
             {visibleNavItems().map((item) => (
@@ -161,9 +165,6 @@ export default function Layout({ children }: LayoutProps) {
               </li>
             ))}
           </ul>
-          <div className="sticky bottom-0 mt-auto bg-white pt-4">
-            <ThemeControl preference={preference} onChange={setPreference} collapsed={collapsed} />
-          </div>
         </div>
       </nav>
       <main className={`min-w-0 flex-1 ${IS_ANDROID ? 'px-4 pb-24 pt-6 md:px-8 md:pb-6' : 'px-8 py-6'}`}>{children}</main>
