@@ -224,13 +224,13 @@ steps first); the steps below use the current names.
 
 ## Dark mode checklist (manual, desktop and Android)
 
-1. **Follows the system.** With **Theme: System**, switch Windows (or the Android dark theme) between light and dark while the app is open: the app switches without a restart.
-2. **Manual choice.** **Light** and **Dark** override the system and survive closing and reopening the app. The collapsed sidebar shows one button that cycles System, Light, Dark.
+1. **Follows the system.** Until you flip the **Dark mode** switch, switch Windows (or the Android dark theme) between light and dark while the app is open: the app switches without a restart.
+2. **Manual choice.** Flipping the **Dark mode** switch (sidebar header, between the title and the collapse button; just under the expand button when collapsed) overrides the system and survives closing and reopening the app. The switch shows the theme currently in use.
 3. **Every screen.** Dashboard, Calendar, Marks, Universities, Settings: no light patches, text readable, chips and banners calm rather than bright, date inputs and checkboxes dark.
 4. **Dialogs.** An open dialog sits on a dark veil (not a light one); the details panel and the confirm dialog use the dark surface.
 5. **Buttons.** Primary buttons (raised grey fill, light text) and the red delete button stay readable.
 6. **Desktop title bar.** The window title bar follows the chosen theme, including when it differs from Windows.
-7. **Android.** The theme control shows in the sidebar on a tablet and not in the phone bottom bar; the phone follows the system setting.
+7. **Android.** The switch shows in the sidebar on a tablet and not in the phone bottom bar; the phone follows the system setting.
 
 ## Phase 2 acceptance checklist (manual, real accounts)
 

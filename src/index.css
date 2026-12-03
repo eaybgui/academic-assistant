@@ -19,6 +19,11 @@
   --color-toggle-off: var(--color-neutral-300);
   --color-toggle-knob: var(--color-white);
 
+  /* Light/dark switch in the sidebar: soft track, white knob, warm sun. */
+  --color-theme-track: var(--color-neutral-200);
+  --color-theme-knob: var(--color-white);
+  --color-theme-icon: var(--color-amber-500);
+
   /* Calendar dots: their own hex values, so they do not depend on the remapped palette. */
   --color-dot-overdue: #dc2626;
   --color-dot-pending: #2563eb;
@@ -54,6 +59,11 @@
   --color-toggle-on: #5f6b7d;
   --color-toggle-off: #4a4f58;
   --color-toggle-knob: #e2e4e8;
+
+  /* Switch: same raised grey as filled controls, light knob (about 8:1), soft slate moon. */
+  --color-theme-track: #3b4048;
+  --color-theme-knob: #e2e4e8;
+  --color-theme-icon: #5f6b7d;
 
   /* Calendar dots: distinct hues, personal-done and past deliberately muted. */
   --color-dot-overdue: #e07a7a;
