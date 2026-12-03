@@ -225,10 +225,10 @@ Press Save to apply the whole form.
 
 The app has a soft dark mode: dark greys and dimmed text rather than black and white. By default it
 follows the system setting (Windows light or dark, Android dark theme) and changes as soon as the
-system does. The **Theme** control at the bottom of the sidebar (**System**, **Light**, **Dark**)
-overrides it; when the sidebar is collapsed it is one button that cycles through the three. The
-choice is remembered on that device. On a phone in portrait, which has no sidebar, the app follows the
-system setting; the Theme control appears wherever the sidebar is shown (tablets, and wide or
+system does. The sun/moon **Dark mode** switch in the sidebar header, next to the collapse button
+(just under it when the sidebar is collapsed), flips between light and dark and overrides the system
+setting. The choice is remembered on that device. On a phone in portrait, which has no sidebar, the app
+follows the system setting; the switch appears wherever the sidebar is shown (tablets, and wide or
 landscape screens). On the desktop, the window title bar follows the choice too.
 
 ## How a sync works
