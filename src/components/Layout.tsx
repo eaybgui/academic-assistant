@@ -132,7 +132,7 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="flex min-h-screen bg-neutral-50">
       <nav
-        className={`shrink-0 border-r border-neutral-200 bg-white px-3 py-4 transition-[width] ${
+        className={`sticky top-0 h-screen shrink-0 overflow-y-auto border-r border-neutral-200 bg-white px-3 py-4 transition-[width] ${
           collapsed ? 'w-16' : 'w-64'
         }${IS_ANDROID ? ' hidden md:block' : ''}`}
       >
