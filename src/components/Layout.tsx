@@ -133,12 +133,12 @@ export default function Layout({ children }: LayoutProps) {
     <div className="flex min-h-screen bg-neutral-50">
       <nav
         className={`shrink-0 border-r border-neutral-200 bg-white px-3 py-4 transition-[width] ${
-          collapsed ? 'w-16' : 'w-56'
+          collapsed ? 'w-16' : 'w-64'
         }${IS_ANDROID ? ' hidden md:block' : ''}`}
       >
         <div className="flex h-full flex-col">
           <div className={`mb-4 flex items-center ${collapsed ? 'flex-col gap-2' : 'justify-between gap-2'}`}>
-            {collapsed ? null : <p className="px-2 text-sm font-semibold text-neutral-900">Academic Assistant</p>}
+            {collapsed ? null : <p className="whitespace-nowrap px-2 text-sm font-semibold text-neutral-900">Academic Assistant</p>}
             <div className={`flex items-center ${collapsed ? 'flex-col gap-2' : 'gap-1.5'}`}>
               {collapsed ? null : <ThemeSwitch resolved={resolved} onChange={setPreference} />}
               <button
